@@ -1,0 +1,29 @@
+> project_with_db@1.0.0 test:api
+> playwright test --project="API Tests"
+
+
+Running 21 tests using 1 worker
+
+  ✓   1 [API Tests] › tests/integration/categories.api.test.js:3:1 › POST /api/categories — создаёт категорию с кодом 201 (112ms)
+  ✓   2 [API Tests] › tests/integration/categories.api.test.js:14:1 › POST /api/categories — дубликат slug возвращает 409 (83ms)
+  ✓   3 [API Tests] › tests/integration/categories.api.test.js:25:1 › DELETE /api/categories/:id — несуществующая категория возвращает 404 (60ms)
+  ✓   4 [API Tests] › tests/integration/categories.api.test.js:31:1 › DELETE /api/categories/:id — категория с товарами возвращает 409 (62ms)
+  ✓   5 [API Tests] › tests/integration/orders.api.test.js:6:1 › POST /api/orders — создаёт заказ, считает сумму и уменьшает stock (130ms)
+  ✓   6 [API Tests] › tests/integration/orders.api.test.js:24:1 › POST /api/orders — несуществующий userId возвращает 400 (45ms)
+  ✓   7 [API Tests] › tests/integration/orders.api.test.js:37:1 › POST /api/orders — несуществующий второй товар откатывает транзакцию (72ms)
+  ✓   8 [API Tests] › tests/integration/orders.api.test.js:55:1 › GET /api/orders/:id — возвращает пользователя, позиции и товары (48ms)
+  ✓   9 [API Tests] › tests/integration/orders.api.test.js:73:1 › DELETE /api/orders/:id — удаляет заказ и позиции, но не товар (50ms)
+  ✓  10 [API Tests] › tests/integration/orders.api.test.js:88:1 › POST /api/orders — отсутствие userId возвращает 400 (60ms)
+  ✓  11 [API Tests] › tests/integration/orders.api.test.js:100:1 › POST /api/orders — недостаточный stock не меняет остаток (74ms)
+  ✓  12 [API Tests] › tests/integration/products.api.test.js:3:1 › GET /api/products?active=false — только неактивные товары (65ms)
+  ✓  13 [API Tests] › tests/integration/products.api.test.js:16:1 › GET /api/products?category=books — товары выбранной категории (51ms)
+  ✓  14 [API Tests] › tests/integration/products.api.test.js:34:1 › GET /api/products/:id — возвращает вложенную категорию (48ms)
+  ✓  15 [API Tests] › tests/integration/products.api.test.js:46:1 › GET /api/products/:id — несуществующий товар возвращает 404 (49ms)
+  ✓  16 [API Tests] › tests/integration/products.api.test.js:52:1 › POST /api/products — дубликат SKU возвращает 409 (58ms)
+  ✓  17 [API Tests] › tests/integration/users.api.test.js:3:1 › POST /api/users — роль customer по умолчанию (51ms)
+  ✓  18 [API Tests] › tests/integration/users.api.test.js:15:1 › POST /api/users — сохраняет роль admin (22ms)
+  ✓  19 [API Tests] › tests/integration/users.api.test.js:25:1 › GET /api/users/:id — возвращает заказы и позиции (29ms)
+  ✓  20 [API Tests] › tests/integration/users.api.test.js:42:1 › GET /api/users/:id — несуществующий id возвращает 404 (19ms)
+  ✓  21 [API Tests] › tests/integration/users.api.test.js:48:1 › DELETE /api/users/:id — возвращает 204 и удаляет пользователя (25ms)
+
+  21 passed (2.9s)
